@@ -29,6 +29,10 @@ jobs:
               cp -a "$dir"/. _site/
             fi
           fi
+          cp -f google*.html _site/ 2>/dev/null || true
+          cp -f sitemap.xml _site/ 2>/dev/null || true
+          cp -f robots.txt _site/ 2>/dev/null || true
+          cp -f BingSiteAuth.xml _site/ 2>/dev/null || true
           ls -la _site
           test -f _site/index.html
       - uses: actions/configure-pages@v5
